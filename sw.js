@@ -1,12 +1,12 @@
 const CACHE_PREFIX = 'ironhold-';
-const BUILD_ID = '2a600b2ad2e2e964';
+const BUILD_ID = 'fff391d76720bb51';
 const CACHE_NAME = `${CACHE_PREFIX}${BUILD_ID}`;
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
 const SCOPE_URL = self.registration.scope;
 const PRECACHE_URLS = [
   "./",
-  "./assets/ironhold.4db55f9a9d8a.js",
   "./assets/ironhold.62f83eb383b4.css",
+  "./assets/ironhold.eef8cdf90405.js",
   "./favicon.svg",
   "./icons/ironhold-maskable.svg",
   "./icons/ironhold.svg",
