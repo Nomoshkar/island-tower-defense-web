@@ -6,6 +6,10 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d12">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#232733">
 <meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IRONHOLD">
 <meta name="description" content="IRONHOLD: The Last Bastion — a cinematic island tower-defense game. Raise towers, evolve your hero, draft commander abilities, and hold back the Bandit Warlord.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="IRONHOLD — The Last Bastion">
@@ -16,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/ironhold.88896235ae40.css">
+<link rel="stylesheet" href="./assets/ironhold.f464936b0490.css">
 <style>
   /* Small page-level enhancements owned by index.html (see src/ui.js hooks). */
   .ih-skip-link{position:fixed;left:12px;top:-72px;z-index:300;min-height:48px;display:inline-flex;align-items:center;padding:10px 18px;background:#f3c75f;color:#191207;font-weight:700;border-radius:10px;transition:top .15s ease}
@@ -25,7 +29,6 @@
   #hud .icon-btn,#hud .speed-btn,.icon-btn{min-width:48px;min-height:48px}
   .ih-next-wave-chip{display:block;margin:6px auto 0;width:max-content;max-width:100%;padding:4px 12px;border-radius:999px;background:rgba(10,10,16,.55);border:1px solid rgba(243,199,95,.35);color:#f3d894;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-align:center}
   .ih-next-wave-chip[hidden]{display:none}
-  .hud:has(#nextWaveChip:not([hidden])) .touch-hint,.hud:has(#streakDisplay:not([hidden])) .touch-hint{top:calc(var(--safe-top,0px) + 152px)}
   .ih-boss-hp{margin-left:8px;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:#ffb9a3}
   .ih-low-hp{position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:60;background:#5a1408;color:#ffd9c9;border:1px solid #ff7a4d;padding:8px 18px;border-radius:999px;font-weight:800;letter-spacing:.08em;font-size:.78rem;white-space:nowrap}
   .ih-low-hp[hidden]{display:none}
@@ -84,25 +87,27 @@
       <div class="feature"><b>1</b><span>WARLORD</span></div>
     </div>
 
-    <div class="difficulty-picker">
-      <label for="difficultySelect">CHOOSE YOUR DIFFICULTY</label>
-      <select id="difficultySelect" aria-describedby="difficultyDescription">
-        <option value="normal">Normal</option>
-        <option value="veteran">Veteran</option>
-        <option value="nightmare">Nightmare</option>
-      </select>
-      <p id="difficultyDescription">A balanced defense for new commanders.</p>
-    </div>
+    <div class="start-pickers">
+      <div class="difficulty-picker">
+        <label for="difficultySelect">CHOOSE YOUR DIFFICULTY</label>
+        <select id="difficultySelect" aria-describedby="difficultyDescription">
+          <option value="normal">Normal</option>
+          <option value="veteran">Veteran</option>
+          <option value="nightmare">Nightmare</option>
+        </select>
+        <p id="difficultyDescription">A balanced defense for new commanders.</p>
+      </div>
 
-    <div class="doctrine-picker">
-      <label for="doctrineSelect">CHOOSE YOUR DOCTRINE</label>
-      <select id="doctrineSelect" aria-describedby="doctrineDescription">
-        <option value="iron">Iron Banner</option>
-        <option value="hunt">Hunter's Oath</option>
-        <option value="sun">Sunsworn Vow</option>
-        <option value="stone">Stonebound</option>
-      </select>
-      <p id="doctrineDescription">+20 starting gold and +1 gold every income tick.</p>
+      <div class="doctrine-picker">
+        <label for="doctrineSelect">CHOOSE YOUR DOCTRINE</label>
+        <select id="doctrineSelect" aria-describedby="doctrineDescription">
+          <option value="iron">Iron Banner</option>
+          <option value="hunt">Hunter's Oath</option>
+          <option value="sun">Sunsworn Vow</option>
+          <option value="stone">Stonebound</option>
+        </select>
+        <p id="doctrineDescription">+20 starting gold and +1 gold every income tick.</p>
+      </div>
     </div>
 
     <button class="btn-primary btn-start" id="btnStart">
@@ -130,7 +135,7 @@
       <div><kbd>?</kbd><span>FIELD GUIDE</span></div>
       <div><kbd>ENTER</kbd><span>NEXT WAVE</span></div>
       <div><kbd>SPACE</kbd><span>SUN NOVA</span></div>
-      <div class="touch-control-note"><span class="touch-note-icon" aria-hidden="true">☝</span><span>TOUCH: JOYSTICK + ON-SCREEN COMMANDS</span></div>
+      <div class="touch-control-note"><span class="touch-note-icon" aria-hidden="true">☝</span><span>TOUCH: JOYSTICK MOVES · TAP PADS OR TOWERS · PINCH ZOOMS · 2-FINGER TAP PAUSES</span></div>
     </div>
   </div>
 </div>
@@ -239,7 +244,10 @@
 
   <!-- Selected tower inspector -->
   <div class="tower-inspector hidden" id="towerInspector">
-    <div class="inspector-head"><span id="selectedTowerName">TOWER</span><span id="selectedTowerLevel">LV 1</span></div>
+    <div class="inspector-head">
+      <span id="selectedTowerName">TOWER</span><span id="selectedTowerLevel">LV 1</span>
+      <button class="inspector-close" id="btnTowerClose" type="button" aria-label="Close tower panel" title="Close tower panel">✕</button>
+    </div>
     <div class="inspector-stats" id="selectedTowerStats"></div>
     <div class="inspector-stats" id="selectedTowerNext"></div>
     <div class="specialization-choices" id="specializationChoices" role="group" aria-label="Tower specializations">
@@ -325,11 +333,11 @@
     <div class="touch-context" role="group" aria-label="Contextual tower actions">
       <button class="touch-context-btn" id="touchBuild" type="button" aria-label="Build selected tower" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l4-4 4 4-4 4M12 8l4 4M3 21l9-9M7 17l-4 4M15 3l6 6"/></svg>
-        <span class="touch-context-copy"><b>BUILD</b><small>SELECT A TOWER</small></span>
+        <span class="touch-context-copy"><b>BUILD</b><small id="touchBuildSub">SELECT A TOWER</small></span>
       </button>
       <button class="touch-context-btn" id="touchUpgrade" type="button" aria-label="Upgrade nearby tower" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V6M6 12l6-6 6 6M5 21h14"/></svg>
-        <span class="touch-context-copy"><b>UPGRADE</b><small>NEARBY TOWER</small></span>
+        <span class="touch-context-copy"><b>UPGRADE</b><small id="touchUpgradeSub">NEARBY TOWER</small></span>
       </button>
     </div>
 
@@ -430,6 +438,7 @@
 <!-- ============================ FIELD GUIDE ============================ -->
 <div class="screen overlay-screen info-screen" id="helpScreen" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
   <div class="panel-card wide-panel">
+    <button class="panel-close" id="btnCloseHelpX" type="button" aria-label="Close field guide" title="Close field guide">✕</button>
     <div class="panel-kicker">COMMANDER'S HANDBOOK</div>
     <h2 class="panel-title" id="helpTitle">FIELD GUIDE</h2>
     <div class="guide-tabs" role="tablist" aria-label="Field guide sections">
@@ -447,7 +456,7 @@
         <section><h3>ENDLESS ASCENSION</h3><p>After campaign victory, Endless Siege adds mini-bosses every 3 waves, giants every 5, and Warlords every 10. At wave 21, spend gold on Ascension to raise tower levels, HP, and hero damage.</p></section>
         <section><h3>KNOW YOUR ENEMIES</h3><p>Runners rush, bombers explode, brutes soak damage, and bosses can shrug off control. Mix towers to cover their weaknesses — open the Bestiary tab for details.</p></section>
         <section><h3>ESSENTIAL KEYS</h3><p><kbd>1–4</kbd> towers · <kbd>E</kbd>/<kbd>B</kbd> build · <kbd>N</kbd> next pad · <kbd>0</kbd> castle · <kbd>Q</kbd> upgrade · <kbd>Y</kbd> targeting · <kbd>F</kbd> speed 1×/2×/3× · <kbd>Space</kbd> Nova · <kbd>G</kbd> rally · <kbd>Esc</kbd> pause · <kbd>P</kbd> photo mode · <kbd>?</kbd> this guide</p></section>
-        <section><h3>GAMEPAD &amp; TOUCH</h3><p>Gamepad: left stick moves · A build · B upgrade · X nova · Y rally · LB/RB speed · Start pause · Back mute. Touch: double-tap resets zoom, two-finger tap pauses, pinch zooms.</p></section>
+        <section><h3>GAMEPAD &amp; TOUCH</h3><p>Gamepad: left stick moves · A build · B upgrade · X nova · Y rally · LB/RB speed · Start pause · Back mute. Touch: joystick moves (screen-relative) or tap the ground. Pinch zooms, double-tap resets zoom, two-finger tap pauses. Tap a tower card then a glowing pad, or use the BUILD/UPGRADE prompt when it appears near a pad or tower. Tap a built tower to open its panel; close it with ✕.</p></section>
       </div>
     </div>
     <div class="guide-panel" id="guidePanelTowers" role="tabpanel" aria-labelledby="guideTabTowers" tabindex="0" hidden></div>
@@ -460,6 +469,7 @@
 <!-- ============================ SETTINGS ============================ -->
 <div class="screen overlay-screen info-screen" id="settingsScreen" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
   <div class="panel-card settings-card">
+    <button class="panel-close" id="btnCloseSettingsX" type="button" aria-label="Close settings" title="Close settings">✕</button>
     <div class="panel-kicker">MAKE THE BATTLE YOURS</div>
     <h2 class="panel-title" id="settingsTitle">SETTINGS</h2>
     <label class="setting-row"><span><b>Graphics quality</b><small>Auto adapts to your frame rate.</small></span><select id="qualitySelect"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
@@ -495,7 +505,7 @@
   }, 15000);
 </script>
 
-<script type="module" src="./assets/ironhold.5d7e95315394.js"></script>
+<script type="module" src="./assets/ironhold.221f48bf7ab2.js"></script>
 <script>
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () {
