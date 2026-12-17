@@ -1326,7 +1326,7 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .tower-inspector {
   position: absolute;
   left: 24px;
-  bottom: 236px;
+  bottom: 272px;
   z-index: 12;
   width: 286px;
   padding: 12px;
@@ -2522,4 +2522,208 @@ html.reduced-motion *::after {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ==========================================================================
+   v1.4 — DOCTRINES, RELICS, FEVER, CODEX TABS, AUDIO & PHOTO MODE
+   ========================================================================== */
+.doctrine-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, auto);
+  align-items: center;
+  gap: 7px 14px;
+  width: min(460px, 100%);
+  margin: -8px auto 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  border-left: 2px solid var(--gold-bright);
+  border-radius: 4px;
+  background: linear-gradient(135deg, rgba(20, 22, 30, 0.92), rgba(9, 10, 14, 0.88));
+  text-align: left;
+}
+.doctrine-picker label {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold-bright);
+}
+.doctrine-picker select {
+  min-height: 48px; padding: 8px 34px 8px 12px;
+  border: 1px solid var(--line); border-radius: 5px;
+  background-color: #181a22; color: var(--parchment);
+  font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.doctrine-picker p {
+  grid-column: 1 / -1; margin: 0; color: var(--text-subtle);
+  font-size: 11px; line-height: 1.5;
+}
+.profile-medals {
+  margin-top: 5px; min-height: 14px;
+  font-size: 9px; font-weight: 800; letter-spacing: 0.14em; color: var(--gold);
+}
+
+.relic-bar {
+  display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; max-width: 164px;
+}
+.relic-bar[hidden] { display: none; }
+.relic-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid rgba(232, 195, 122, 0.55);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 226, 150, 0.28), rgba(12, 14, 20, 0.9));
+  color: var(--gold-bright);
+}
+.relic-chip svg { width: 13px; height: 13px; }
+
+.fever-chip {
+  display: block; margin: 5px auto 0; width: max-content; max-width: 100%;
+  padding: 4px 14px; border-radius: 999px;
+  border: 1px solid rgba(255, 150, 70, 0.75);
+  background: linear-gradient(90deg, rgba(120, 30, 8, 0.88), rgba(70, 16, 6, 0.88));
+  color: #ffd9a0; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em;
+  box-shadow: 0 0 18px rgba(255, 110, 40, 0.32);
+  animation: feverPulse 0.9s ease-in-out infinite;
+}
+.fever-chip[hidden] { display: none; }
+@keyframes feverPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(255, 110, 40, 0.28); }
+  50% { box-shadow: 0 0 26px rgba(255, 140, 60, 0.55); }
+}
+.combo.fever .combo-num { color: #ffb257; text-shadow: 0 0 26px rgba(255, 120, 40, 0.9), 0 2px 8px rgba(0, 0, 0, 0.8); }
+
+/* Field guide tabs & codex cards */
+.guide-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px;
+  border-bottom: 1px solid var(--line-soft); padding-bottom: 8px;
+}
+.guide-tabs button {
+  min-height: 48px; padding: 8px 14px;
+  border: 1px solid var(--line-soft); border-radius: 5px;
+  background: rgba(255, 255, 255, 0.035); color: var(--text-subtle);
+  font-size: 10px; font-weight: 800; letter-spacing: 0.12em; cursor: pointer;
+}
+.guide-tabs button[aria-selected="true"] {
+  color: var(--gold-bright); border-color: var(--gold);
+  background: rgba(232, 195, 122, 0.16);
+  box-shadow: inset 0 -3px 0 var(--gold-bright);
+}
+.guide-panel { margin-top: 18px; text-align: left; }
+.guide-panel[hidden] { display: none; }
+.guide-panel .guide-grid { margin-top: 0; }
+.codex-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.codex-card {
+  padding: 11px 12px; border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.03); border-radius: 4px;
+}
+.codex-card h3 {
+  margin: 0 0 5px; font-size: 11px; letter-spacing: 0.1em; color: var(--gold-bright);
+  display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
+}
+.codex-card h3 small { font-size: 8px; color: var(--text-muted); letter-spacing: 0.08em; }
+.codex-card p { margin: 0; font-size: 11px; line-height: 1.55; color: var(--text-subtle); }
+.codex-card .codex-meta {
+  margin: 5px 0 0; font-size: 9px; line-height: 1.5; color: var(--gold);
+  letter-spacing: 0.04em;
+}
+.codex-card.tier-locked { opacity: 0.55; }
+
+/* Audio sliders */
+.settings-card .setting-row { padding: 11px 0; }
+.setting-sliders {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  margin-top: 8px; padding: 4px 0 2px;
+}
+.slider-row {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+  gap: 1px; min-height: 64px; font-size: 10px; font-weight: 700; color: var(--parchment);
+}
+.slider-row span { font-size: 9px; letter-spacing: 0.06em; color: var(--text-subtle); }
+.slider-row input[type="range"] {
+  flex: none; width: 100%; min-height: 48px; height: 48px;
+  accent-color: var(--gold-bright); cursor: pointer;
+}
+
+/* Achievement toast */
+.achievement-toast {
+  position: fixed; left: 50%; top: calc(var(--safe-top, 0px) + 96px);
+  transform: translateX(-50%); z-index: 96;
+  max-width: min(440px, calc(100vw - 28px));
+  padding: 12px 18px; border-radius: 8px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(160deg, rgba(42, 34, 18, 0.97), rgba(12, 14, 20, 0.97));
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.6), 0 0 24px rgba(232, 195, 122, 0.25);
+  color: var(--parchment); text-align: center; pointer-events: none;
+  animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.achievement-toast[hidden] { display: none; }
+.achievement-toast b {
+  display: block; font-family: var(--font-display); font-size: 14px;
+  letter-spacing: 0.08em; color: var(--gold-bright);
+}
+.achievement-toast span { display: block; margin-top: 4px; font-size: 11px; color: var(--text-subtle); }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, -14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* Photo mode */
+.photo-bar {
+  position: fixed; left: 50%; bottom: calc(18px + var(--safe-bottom, 0px));
+  transform: translateX(-50%); z-index: 120;
+  display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px 10px;
+  max-width: calc(100vw - 24px); padding: 10px 14px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: rgba(10, 12, 18, 0.88); backdrop-filter: blur(10px);
+  color: var(--parchment);
+}
+.photo-bar[hidden] { display: none; }
+.photo-title { font-size: 10px; font-weight: 800; letter-spacing: 0.2em; color: var(--gold-bright); }
+.photo-hint { width: 100%; text-align: center; font-size: 9px; letter-spacing: 0.1em; color: var(--text-muted); }
+.photo-bar button {
+  min-height: 48px; padding: 8px 16px;
+  border: 1px solid var(--gold); border-radius: 5px;
+  background: linear-gradient(180deg, #4a3c22, #1c1810);
+  color: var(--gold-bright); font-size: 10px; font-weight: 800; letter-spacing: 0.1em; cursor: pointer;
+}
+.photo-bar button:hover { filter: brightness(1.18); }
+html.photo-mode .hud,
+html.photo-mode .announcement,
+html.photo-mode .achievement-toast,
+html.photo-mode #dmgLayer,
+html.photo-mode .load-bar { display: none !important; }
+
+/* High contrast + large text coverage for new elements */
+html.high-contrast .doctrine-picker,
+html.high-contrast .codex-card,
+html.high-contrast .achievement-toast,
+html.high-contrast .photo-bar { background: #050609; border-color: var(--line); }
+html.high-contrast .doctrine-picker p,
+html.high-contrast .codex-card p,
+html.high-contrast .profile-medals { color: rgba(255, 255, 255, 0.9); }
+html.high-contrast .relic-chip { border-color: #fff; color: #fff; background: #000; }
+html.large-text .doctrine-picker p,
+html.large-text .codex-card p { font-size: 14px; }
+html.large-text .codex-card h3 { font-size: 14px; }
+html.large-text .slider-row { font-size: 14px; }
+html.reduced-motion .fever-chip,
+html.reduced-motion .achievement-toast { animation: none; }
+
+@media (max-width: 620px) {
+  .doctrine-picker { grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; padding: 11px 12px; }
+  .doctrine-picker select { width: 100%; }
+  .codex-grid { grid-template-columns: 1fr; }
+  .guide-tabs button { flex: 1 1 40%; }
+  .settings-card .setting-row { padding: 9px 0; }
+  .setting-sliders { grid-template-columns: 1fr; gap: 2px; }
+  .slider-row {
+    flex-direction: row; align-items: center; justify-content: space-between;
+    min-height: 48px;
+  }
+  .slider-row span { font-size: 11px; color: var(--parchment); }
+  .slider-row input[type="range"] { width: 140px; }
+}
+@media (orientation: landscape) and (max-height: 620px) {
+  .doctrine-picker { margin-bottom: 10px; padding: 8px 10px; }
+}
+@media (max-width: 620px) and (max-height: 620px) {
+  .doctrine-picker { padding: 7px 10px; margin-bottom: 8px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .doctrine-picker { padding: 7px 10px; margin-bottom: 7px; }
 }

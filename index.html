@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/ironhold.62f83eb383b4.css">
+<link rel="stylesheet" href="./assets/ironhold.88896235ae40.css">
 <style>
   /* Small page-level enhancements owned by index.html (see src/ui.js hooks). */
   .ih-skip-link{position:fixed;left:12px;top:-72px;z-index:300;min-height:48px;display:inline-flex;align-items:center;padding:10px 18px;background:#f3c75f;color:#191207;font-weight:700;border-radius:10px;transition:top .15s ease}
@@ -61,7 +61,7 @@
 
 <main id="ironholdApp">
 <canvas id="renderCanvas" tabindex="0" aria-describedby="canvasHelp" aria-label="IRONHOLD battlefield. Use WASD, arrow keys, the touch joystick, or tap the ground to move your hero.">Your browser needs WebGL to play IRONHOLD.</canvas>
-<p class="sr-only" id="canvasHelp">Move with W A S D or arrow keys, or tap the ground. E or B builds on a nearby pad, N heads to the next free pad, 0 returns to the castle, Q upgrades, Y cycles tower targeting, F cycles game speed, Space casts Sun Nova, G casts War Rally, Enter calls the next wave early, question mark opens the field guide, Escape pauses.</p>
+<p class="sr-only" id="canvasHelp">Move with W A S D or arrow keys, or tap the ground. E or B builds on a nearby pad, N heads to the next free pad, 0 returns to the castle, Q upgrades, Y cycles tower targeting, F cycles game speed, Space casts Sun Nova, G casts War Rally, Enter calls the next wave early, P opens photo mode, question mark opens the field guide, Escape pauses.</p>
 
 <!-- ============================ START ============================ -->
 <div class="screen start-screen" id="startScreen">
@@ -94,12 +94,24 @@
       <p id="difficultyDescription">A balanced defense for new commanders.</p>
     </div>
 
+    <div class="doctrine-picker">
+      <label for="doctrineSelect">CHOOSE YOUR DOCTRINE</label>
+      <select id="doctrineSelect" aria-describedby="doctrineDescription">
+        <option value="iron">Iron Banner</option>
+        <option value="hunt">Hunter's Oath</option>
+        <option value="sun">Sunsworn Vow</option>
+        <option value="stone">Stonebound</option>
+      </select>
+      <p id="doctrineDescription">+20 starting gold and +1 gold every income tick.</p>
+    </div>
+
     <button class="btn-primary btn-start" id="btnStart">
       <span class="btn-glow"></span>
       <span class="btn-label">BEGIN THE SIEGE</span>
     </button>
     <div class="best-score" id="bestScore"></div>
     <div class="profile-rank" id="profileRank"></div>
+    <div class="profile-medals" id="profileMedals"></div>
     <div class="start-utility">
       <button class="btn-ghost" id="btnHelp">FIELD GUIDE</button>
       <button class="btn-ghost" id="btnSettingsStart">SETTINGS</button>
@@ -147,6 +159,7 @@
       <div class="commander-panel">
         <div class="commander-top"><span id="commanderLevel">COMMANDER 1</span><span id="commanderXpText">0 / 70 XP</span></div>
         <div class="commander-track"><div id="commanderXpFill"></div></div>
+        <div class="relic-bar" id="relicBar" role="list" aria-label="Boss relics collected" hidden></div>
       </div>
     </div>
 
@@ -169,6 +182,7 @@
       </div>
       <div class="ih-next-wave-chip" id="nextWaveChip" hidden>NEXT WAVE</div>
       <div class="ih-next-wave-chip" id="streakDisplay" hidden>PERFECT DEFENSE ×2</div>
+      <div class="fever-chip" id="feverDisplay" hidden>BATTLE FEVER · +12% FIRE RATE</div>
       <button class="next-wave-btn" id="btnNextWave" type="button" hidden aria-keyshortcuts="Enter"></button>
       <div class="touch-utility" role="group" aria-label="Battle controls">
         <button class="touch-utility-btn" id="touchPause" type="button" aria-label="Pause game" aria-pressed="false">
@@ -342,6 +356,16 @@
   </div>
 </div>
 
+<div class="achievement-toast" id="achievementToast" role="status" aria-live="polite" hidden></div>
+
+<!-- ============================ PHOTO MODE ============================ -->
+<div class="photo-bar" id="photoBar" role="region" aria-label="Photo mode controls" hidden>
+  <span class="photo-title">PHOTO MODE</span>
+  <button id="btnPhotoSave" type="button">SAVE PHOTO</button>
+  <button id="btnPhotoExit" type="button">EXIT (P)</button>
+  <span class="photo-hint">WHEEL ZOOM · Q / E ORBIT · P OR ESC EXIT</span>
+</div>
+
 <!-- ============================ ANNOUNCEMENT ============================ -->
 <div class="announcement" id="announcement" aria-live="polite" aria-atomic="true">
   <div class="ann-main" id="annMain"></div>
@@ -408,16 +432,27 @@
   <div class="panel-card wide-panel">
     <div class="panel-kicker">COMMANDER'S HANDBOOK</div>
     <h2 class="panel-title" id="helpTitle">FIELD GUIDE</h2>
-    <div class="guide-grid">
-      <section><h3>COMMAND THE HERO</h3><p>Click or tap the ground to move. The hero attacks automatically. Use Sun Nova when surrounded.</p></section>
-      <section><h3>RAISE &amp; UPGRADE</h3><p>Select a tower card, then click a glowing pad or press E nearby. Click a built tower to upgrade, retarget, or sell it. At level 3, choose one of two special powers in the tower inspector.</p></section>
-      <section><h3>CONTROL THE RHYTHM</h3><p>Waves end when the field is clear. During the countdown, press Enter to call the next wave early and earn bonus gold. Use F for faster battles.</p></section>
-      <section><h3>BUILD YOUR COMMANDER</h3><p>Kills and cleared waves earn XP. Every commander level offers a draft of powerful run-long blessings.</p></section>
-      <section><h3>ENDLESS ASCENSION</h3><p>After campaign victory, Endless Siege adds mini-bosses every 3 waves, giants every 5, and Warlords every 10. At wave 21, spend gold on Ascension to raise tower levels, HP, and hero damage.</p></section>
-      <section><h3>KNOW YOUR ENEMIES</h3><p>Runners rush, bombers explode, brutes soak damage, and bosses can shrug off control. Mix towers to cover their weaknesses.</p></section>
-      <section><h3>ESSENTIAL KEYS</h3><p><kbd>1–4</kbd> towers · <kbd>E</kbd>/<kbd>B</kbd> build · <kbd>N</kbd> next pad · <kbd>0</kbd> castle · <kbd>Q</kbd> upgrade · <kbd>Y</kbd> targeting · <kbd>F</kbd> speed 1×/2×/3× · <kbd>Space</kbd> Nova · <kbd>G</kbd> rally · <kbd>Esc</kbd> pause · <kbd>?</kbd> this guide</p></section>
-      <section><h3>GAMEPAD &amp; TOUCH</h3><p>Gamepad: left stick moves · A build · B upgrade · X nova · Y rally · LB/RB speed · Start pause · Back mute. Touch: double-tap resets zoom, two-finger tap pauses, pinch zooms.</p></section>
+    <div class="guide-tabs" role="tablist" aria-label="Field guide sections">
+      <button type="button" role="tab" id="guideTabControls" aria-controls="guidePanelControls" aria-selected="true" tabindex="0">CONTROLS</button>
+      <button type="button" role="tab" id="guideTabTowers" aria-controls="guidePanelTowers" aria-selected="false" tabindex="-1">TOWERS</button>
+      <button type="button" role="tab" id="guideTabBestiary" aria-controls="guidePanelBestiary" aria-selected="false" tabindex="-1">BESTIARY</button>
+      <button type="button" role="tab" id="guideTabCastle" aria-controls="guidePanelCastle" aria-selected="false" tabindex="-1">CASTLE</button>
     </div>
+    <div class="guide-panel" id="guidePanelControls" role="tabpanel" aria-labelledby="guideTabControls" tabindex="0">
+      <div class="guide-grid">
+        <section><h3>COMMAND THE HERO</h3><p>Click or tap the ground to move. The hero attacks automatically. Use Sun Nova when surrounded, and War Rally to speed up every tower.</p></section>
+        <section><h3>RAISE &amp; UPGRADE</h3><p>Select a tower card, then click a glowing pad or press E nearby. Click a built tower to upgrade, retarget, or sell it. At level 3, choose one of two special powers in the tower inspector.</p></section>
+        <section><h3>CONTROL THE RHYTHM</h3><p>Waves end when the field is clear. During the countdown, press Enter to call the next wave early and earn bonus gold. Use F for faster battles. At 15 combo, Battle Fever boosts tower fire rate.</p></section>
+        <section><h3>BUILD YOUR COMMANDER</h3><p>Kills and cleared waves earn XP. Every commander level offers a draft of powerful run-long blessings. Bosses also drop permanent run relics.</p></section>
+        <section><h3>ENDLESS ASCENSION</h3><p>After campaign victory, Endless Siege adds mini-bosses every 3 waves, giants every 5, and Warlords every 10. At wave 21, spend gold on Ascension to raise tower levels, HP, and hero damage.</p></section>
+        <section><h3>KNOW YOUR ENEMIES</h3><p>Runners rush, bombers explode, brutes soak damage, and bosses can shrug off control. Mix towers to cover their weaknesses — open the Bestiary tab for details.</p></section>
+        <section><h3>ESSENTIAL KEYS</h3><p><kbd>1–4</kbd> towers · <kbd>E</kbd>/<kbd>B</kbd> build · <kbd>N</kbd> next pad · <kbd>0</kbd> castle · <kbd>Q</kbd> upgrade · <kbd>Y</kbd> targeting · <kbd>F</kbd> speed 1×/2×/3× · <kbd>Space</kbd> Nova · <kbd>G</kbd> rally · <kbd>Esc</kbd> pause · <kbd>P</kbd> photo mode · <kbd>?</kbd> this guide</p></section>
+        <section><h3>GAMEPAD &amp; TOUCH</h3><p>Gamepad: left stick moves · A build · B upgrade · X nova · Y rally · LB/RB speed · Start pause · Back mute. Touch: double-tap resets zoom, two-finger tap pauses, pinch zooms.</p></section>
+      </div>
+    </div>
+    <div class="guide-panel" id="guidePanelTowers" role="tabpanel" aria-labelledby="guideTabTowers" tabindex="0" hidden></div>
+    <div class="guide-panel" id="guidePanelBestiary" role="tabpanel" aria-labelledby="guideTabBestiary" tabindex="0" hidden></div>
+    <div class="guide-panel" id="guidePanelCastle" role="tabpanel" aria-labelledby="guideTabCastle" tabindex="0" hidden></div>
     <div class="panel-buttons"><button class="btn-primary" id="btnCloseHelp">RETURN</button></div>
   </div>
 </div>
@@ -433,6 +468,11 @@
     <label class="setting-row"><span><b>High contrast</b><small>Stronger borders, text, and focus indicators.</small></span><input id="highContrastToggle" type="checkbox"></label>
     <label class="setting-row"><span><b>Large text</b><small>Increase interface text without zooming the page.</small></span><input id="textSizeToggle" type="checkbox"></label>
     <label class="setting-row"><span><b>Colorblind-safe palette</b><small>Use blue, orange, and patterns instead of red/green alone.</small></span><input id="colorblindToggle" type="checkbox"></label>
+    <div class="setting-sliders" role="group" aria-label="Audio volumes">
+      <label class="slider-row" for="volMaster"><span>Master volume</span><input id="volMaster" type="range" min="0" max="100" step="5" value="100"></label>
+      <label class="slider-row" for="volMusic"><span>Music volume</span><input id="volMusic" type="range" min="0" max="100" step="5" value="100"></label>
+      <label class="slider-row" for="volSfx"><span>Effects volume</span><input id="volSfx" type="range" min="0" max="100" step="5" value="100"></label>
+    </div>
     <div class="settings-note">Quality changes apply immediately. Progress is saved locally in this browser. Gamepad: left stick moves · A build · B upgrade · X nova · Y rally · LB/RB speed · Start pause.</div>
     <div class="panel-buttons"><button class="btn-primary" id="btnCloseSettings">RETURN</button></div>
   </div>
@@ -455,7 +495,7 @@
   }, 15000);
 </script>
 
-<script type="module" src="./assets/ironhold.eef8cdf90405.js"></script>
+<script type="module" src="./assets/ironhold.5d7e95315394.js"></script>
 <script>
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () {
